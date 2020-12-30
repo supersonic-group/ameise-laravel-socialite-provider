@@ -2,6 +2,7 @@
 
 namespace Supersonic\AmeiseLaravelSocialiteProvider;
 
+use SocialiteProviders\Manager\Contracts\ConfigInterface;
 use SocialiteProviders\Manager\OAuth2\AbstractProvider;
 use SocialiteProviders\Manager\OAuth2\User;
 
@@ -17,13 +18,15 @@ class Provider extends AbstractProvider
      */
     protected $scopes = ['openid offline profile ameise/mitarbeiterwebservice'];
 
+    protected string $baseUrl;
+
     /**
      * {@inheritdoc}
      */
     protected function getAuthUrl($state)
     {
         return $this->buildAuthUrlFromBase(
-            rtrim($this->getConfig('base_url'), '/') . '/oauth2/auth',
+            $this->baseUrl . '/oauth2/auth',
             $state
         );
     }
@@ -33,7 +36,7 @@ class Provider extends AbstractProvider
      */
     protected function getTokenUrl()
     {
-        return rtrim($this->getConfig('base_url'), '/') . '/oauth2/token';
+        return $this->baseUrl . '/oauth2/token';
     }
 
     /**
@@ -42,7 +45,7 @@ class Provider extends AbstractProvider
     protected function getUserByToken($token)
     {
         $response = $this->getHttpClient()->get(
-            rtrim($this->getConfig('base_url'), '/') . '/userinfo',
+            $this->baseUrl . '/userinfo',
             [
                 'headers' => [
                     'Authorization' => 'Bearer ' . $token,
@@ -93,6 +96,15 @@ class Provider extends AbstractProvider
             'code'         => $code,
             'redirect_uri' => $this->redirectUrl,
         ];
+    }
+
+    public function setConfig(ConfigInterface $config)
+    {
+        parent::setConfig($config);
+
+        $this->baseUrl = rtrim($this->getConfig('base_url'), '/');
+
+        return $this;
     }
 
     /**
