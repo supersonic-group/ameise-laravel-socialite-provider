@@ -1,7 +1,6 @@
 include:
   - project: 'ci/templates'
-    file:
-      - 'packages.yml'
+    file: 'packages.yml'
 
 package:
   extends: .package:composer
