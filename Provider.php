@@ -4,7 +4,6 @@ namespace Supersonic\AmeiseLaravelSocialiteProvider;
 
 use SocialiteProviders\Manager\Contracts\ConfigInterface;
 use SocialiteProviders\Manager\OAuth2\AbstractProvider;
-use SocialiteProviders\Manager\OAuth2\User;
 
 class Provider extends AbstractProvider
 {
@@ -62,9 +61,18 @@ class Provider extends AbstractProvider
     protected function mapUserToObject(array $user)
     {
         return (new User())->setRaw($user)->map([
-            'mandant_id'     => $user['client_id'],
-            'broker_id'      => $user['broker_id'],
-            'mitarbeiter_id' => $user['sub'],
+            'id'       => $user['origin']['user_id'],
+            'nickname' => $user['origin']['username'],
+            'name'     => $user['name'],
+
+            'broker_id' => $user['broker_id'],
+
+            'company_id' => $user['client_id'],
+            'company'    => $user['client_name_legal'],
+
+            'first_name' => $user['given_name'],
+            'last_name'  => $user['family_name'],
+            'gender'     => $user['gender'],
         ]);
     }
 
