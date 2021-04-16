@@ -21,6 +21,8 @@ class Provider extends AbstractProvider
         'ameise/mitarbeiterwebservice'
     ];
 
+    protected $scopeSeparator = ' ';
+
     protected string $baseUrl;
 
     /**
