@@ -15,7 +15,11 @@ class Provider extends AbstractProvider
     /**
      * {@inheritdoc}
      */
-    protected $scopes = ['openid offline profile ameise/mitarbeiterwebservice'];
+    protected $scopes = [
+        'openid',
+        'profile',
+        'ameise/mitarbeiterwebservice'
+    ];
 
     protected string $baseUrl;
 
