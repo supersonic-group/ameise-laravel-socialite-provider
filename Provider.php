@@ -17,8 +17,6 @@ class Provider extends AbstractProvider
      */
     protected $scopes = [
         'openid',
-        'profile',
-        'ameise/mitarbeiterwebservice'
     ];
 
     protected $scopeSeparator = ' ';
