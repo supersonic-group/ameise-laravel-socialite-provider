@@ -69,10 +69,8 @@ class Provider extends AbstractProvider
             'id'       => $user['sub'],
             'name'     => $user['name'],
 
-            'broker_id' => $user['broker_id'],
-
-            'company_id' => $user['client_id'],
-            'company'    => $user['client_name_legal'],
+            'broker_id' => $user['broker']['id'],
+            'broker_name'    => $user['client_name_legal'],
 
             'first_name' => $user['given_name'],
             'last_name'  => $user['family_name'],

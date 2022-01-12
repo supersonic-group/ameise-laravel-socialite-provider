@@ -8,9 +8,7 @@ class User extends BaseUser
 {
 
     public string $broker_id;
-
-    public string $company_id;
-    public string $company;
+    public string $broker_name;
 
     public string $first_name;
     public string $last_name;
@@ -21,14 +19,9 @@ class User extends BaseUser
         return $this->broker_id;
     }
 
-    public function getCompanyId(): string
+    public function getBrokerName(): string
     {
-        return $this->company_id;
-    }
-
-    public function getCompany(): string
-    {
-        return $this->company;
+        return $this->broker_name;
     }
 
     public function getFirstName(): string
