@@ -17,7 +17,6 @@ class Provider extends AbstractProvider
      */
     protected $scopes = [
         'openid',
-        'profile',
     ];
 
     protected $scopeSeparator = ' ';
@@ -66,8 +65,7 @@ class Provider extends AbstractProvider
     protected function mapUserToObject(array $user)
     {
         return (new User())->setRaw($user)->map([
-            'id'       => $user['origin']['user_id'],
-            'nickname' => $user['origin']['username'],
+            'id'       => $user['sub'],
             'name'     => $user['name'],
 
             'broker_id' => $user['broker_id'],
