@@ -66,11 +66,11 @@ class Provider extends AbstractProvider
     protected function mapUserToObject(array $user)
     {
         return (new User())->setRaw($user)->map([
-            'id'       => $user['sub'],
-            'name'     => $user['name'],
+            'id'   => $user['sub'],
+            'name' => $user['name'],
 
-            'broker_id' => $user['broker']['id'],
-            'broker_name'    => $user['client_name_legal'],
+            'broker_id'   => $user['broker']['id'],
+            'broker_name' => $user['broker']['name'],
 
             'first_name' => $user['given_name'],
             'last_name'  => $user['family_name'],
